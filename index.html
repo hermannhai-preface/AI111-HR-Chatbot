@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preface HR Assistant • Chat</title>
+    <meta name="description" content="Chat with Preface HR Assistant - Ask about company policies, benefits, and more.">
+    
+    <!-- Tailwind CSS via CDN for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- n8n Chat Styles -->
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            /* Professional HR color palette - Teal/Indigo for trust and clarity */
+            --chat--color--primary: #0f766e;           /* Teal-700 */
+            --chat--color--primary-shade-50: #115e59;  /* Teal-800 */
+            --chat--color--primary--shade-100: #134e4a; /* Teal-900 */
+            --chat--color--secondary: #14b8a6;         /* Teal-500 */
+            --chat--color-secondary-shade-50: #0d9488; /* Teal-600 */
+            
+            /* Light theme adjustments */
+            --chat--color-white: #ffffff;
+            --chat--color-light: #f8fafc;
+            --chat--color-light-shade-50: #f1e7ff; /* very subtle */
+            --chat--color-light-shade-100: #e0e7ff;
+            --chat--color-medium: #64748b;
+            --chat--color-dark: #0f172a;
+            --chat--color-disabled: #cbd5e1;
+            --chat--color-typing: #475569;
+
+            /* Layout &amp; Typography */
+            --chat--font-family: 'Inter', system_ui, sans-serif;
+            --chat--spacing: 1rem;
+            --chat--border-radius: 12px;
+            --chat--transition-duration: 0.2s;
+
+            /* Full-page specific overrides */
+            --chat--window--width: 100%;
+            --chat--window--height: 100%;
+            --chat--window--border: none;
+            --chat--window--border-radius: 0;
+            --chat--window--margin-bottom: 0;
+            
+            /* Header - integrated professional look */
+            --chat--header--background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+            --chat--header--color: #ffffff;
+            --chat--heading--font-size: 1.35rem;
+            --chat--subtitle--font-size: 0.95rem;
+            --chat--subtitle--line-height: 1.5;
+
+            /* Messages */
+            --chat--message--font-size: 0.95rem;
+            --chat--message--bot--background: #ffffff;
+            --chat--message--bot--border: 1px solid #e2e8f0;
+            --chat--message--user--background: #0f766e;
+            --chat--message--user--color: #ffffff;
+            --chat--message--pre--background: #f1f5f9;
+
+            /* Input */
+            --chat--input--background: #ffffff;
+            --chat--input--border: 1px solid #e2e8f0;
+            --chat--input--border-active: 1px solid #14b8a6;
+            --chat--textarea--height: 52px;
+
+            /* Buttons */
+            --chat--button--background--primary: #14b8a6;
+            --chat--button--background--primary--hover: #0d9488;
+            --chat--input--send--button--color: #14b8a6;
+        }
+
+        body {
+            font-family: 'Inter', system_ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .preface-header {
+            background: linear-gradient(90deg, #0f172a 0%, #1e2937 100%);
+            box-shadow: 0 1px 0 0 rgba(15, 23, 42, 0.08);
+        }
+
+        .chat-wrapper {
+            height: calc(100vh - 64px); /* Account for header height */
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #chat-container {
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Make the n8n chat feel truly full-page */
+        #n8n-chat .chat-window {
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        /* Subtle polish for messages */
+        .chat-message {
+            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+        }
+
+        /* Custom welcome screen styling (if shown) */
+        .welcome-screen {
+            background: linear-gradient(to bottom, #f8fafc, #ffffff);
+        }
+
+        /* Footer note */
+        .hr-footer-note {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* Ensure chat takes full available space in fullscreen mode */
+        #chat-container > div {
+            height: 100% !important;
+            width: 100% !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-hidden">
+    <!-- Top Navigation / Branding Header -->
+    <header class="preface-header text-white">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-4 flex items-center justify-between">
+                <!-- Left: Company + Product -->
+                <div class="flex items-center gap-x-4">
+                    <!-- Logo / Brand -->
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-9 h-9 bg-teal-500 rounded-2xl flex items-center justify-center shadow-inner">
+                            <span class="text-white font-bold text-2xl tracking-tighter">P</span>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-2xl tracking-tighter">Preface</span>
+                        </div>
+                    </div>
+                    
+                    <div class="h-6 w-px bg-white/20"></div>
+                    
+                    <div class="flex items-center gap-x-2">
+                        <div class="px-3 py-1.5 bg-white/10 backdrop-blur-md rounded-3xl flex items-center gap-x-2 text-sm font-medium">
+                            <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                            <span>HR Assistant</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center: Status -->
+                <div class="hidden md:flex items-center gap-x-2 text-sm text-white/70">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 8.945 11.922 1.7.522 3.548.522 5.248 0C19.176 19.29 23 14.591 23 9a12.02 12.02 0 00-1.382-4.016z" />
+                    </svg>
+                    <span>Secure • Private • 24/7</span>
+                </div>
+
+                <!-- Right: Actions -->
+                <div class="flex items-center gap-x-3">
+                    <!-- User info placeholder -->
+                    <div class="hidden sm:flex items-center gap-x-3 pr-3 border-r border-white/20">
+                        <div class="text-right">
+                            <div class="text-sm font-medium">Alex Rivera</div>
+                            <div class="text-[10px] text-white/50 -mt-0.5">People Operations</div>
+                        </div>
+                        <div class="w-9 h-9 bg-white/10 rounded-2xl overflow-hidden ring-2 ring-white/20">
+                            <img src="https://i.pravatar.cc/36?img=28" alt="Alex Rivera avatar" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Clear conversation button -->
+                    <button onclick="clearChatSession()"
+                            class="flex items-center gap-x-2 px-4 py-2 text-sm font-medium bg-white/10 hover:bg-white/15 active:bg-white/20 transition-colors rounded-3xl border border-white/10">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.595-1.858L5 7m5 4v6m4-6v6m1-10V9a1 1 0 00-1-1v-1a1 1 0 00-1-1H9a1 1 0 00-1 1v1a1 1 0 00-1 1" />
+                        </svg>
+                        <span class="hidden md:inline">New Chat</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Chat Area -->
+    <main class="chat-wrapper">
+        <div id="chat-container" class="w-full h-full"></div>
+    </main>
+
+    <!-- Bottom subtle footer bar -->
+    <div class="bg-white border-t border-slate-200 px-6 py-2.5 text-center">
+        <div class="max-w-screen-2xl mx-auto flex items-center justify-between text-xs text-slate-500">
+            <div class="flex items-center gap-x-2">
+                <span>Preface HR Assistant</span>
+                <span class="text-slate-300">•</span>
+                <span class="hr-footer-note">AI-powered • Answers based on official company policies</span>
+            </div>
+            
+            <div class="flex items-center gap-x-4 text-[10px]">
+                <a href="#" class="hover:text-slate-600 transition-colors">View HR Handbook</a>
+                <span class="text-slate-300">|</span>
+                <a href="#" class="hover:text-slate-600 transition-colors">Contact Human HR</a>
+                <span class="text-emerald-500 text-[10px] font-medium px-2 py-0.5 bg-emerald-50 rounded">v1.0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- n8n Chat Initialization Script -->
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+        // ============================================
+        // n8n @n8n/chat Configuration - All Options
+        // ============================================
+        // Full-page HR Assistant for Preface employees
+        // Webhook URL placeholder - replace with your n8n Chat Trigger production URL
+        // enableStreaming is set to false as per requirements
+
+        createChat({
+            // === Core Connection ===
+            webhookUrl: 'https://hermannhai1.app.n8n.cloud/webhook/85bfd945-456e-4118-b9d6-6d3e2dc53697/chat',           // ← INSERT YOUR n8n WEBHOOK URL HERE
+            webhookConfig: {
+                method: 'POST',
+                headers: {
+                    // Add custom headers if your n8n instance requires authentication
+                    // 'Authorization': 'Bearer YOUR_TOKEN',
+                    // 'X-Company': 'Preface'
+                }
+            },
+
+            // === Rendering & Layout ===
+            target: '#chat-container',                         // Mount point for the chat
+            mode: 'fullscreen',                                // 'window' | 'fullscreen' — fullscreen for full-page experience
+
+            // === Session & Memory ===
+            chatInputKey: 'chatInput',                         // Key sent to n8n for user message
+            chatSessionKey: 'sessionId',                       // Key for conversation memory / session tracking
+            loadPreviousSession: true,                         // Restore previous conversation on reload
+            metadata: {
+                app: 'preface-hr-portal',
+                version: '1.0',
+                department: 'hr-assistant',
+                userRole: 'employee'                           // Can be used in n8n workflow for context
+            },
+
+            // === UI Behavior ===
+            showWelcomeScreen: true,                           // Show attractive welcome/get-started screen
+            defaultLanguage: 'en',
+
+            // === Initial Content ===
+            initialMessages: [
+                "Hello! 👋 I'm the Preface HR Assistant.",
+                "I can help answer questions about our company policies, benefits, leave, remote work guidelines, onboarding, performance reviews, and more. What would you like to know today?"
+            ],
+
+            // === Internationalization / Text Customization ===
+            i18n: {
+                en: {
+                    title: 'Preface HR Assistant',
+                    subtitle: "Ask me anything about company policies, benefits, or employee resources. I'm here to help 24/7.",
+                    footer: 'This is an AI assistant. For confidential matters, please reach out to the People team directly.',
+                    getStarted: 'Start Conversation',
+                    inputPlaceholder: 'Type your question about HR policies...',
+                }
+            },
+
+            // === Features ===
+            enableStreaming: false,                            // Disabled as per task requirement
+            allowFileUploads: false,                           // Text-only for policy inquiries (can enable later)
+            allowedFilesMimeTypes: '',                         // Not used when allowFileUploads = false
+
+            // === Optional Callbacks / Events (uncomment if needed) ===
+            // onMessageSent: (message) => { console.log('User sent:', message); },
+            // onMessageReceived: (message) => { console.log('Bot replied:', message); },
+        });
+
+        // ============================================
+        // Helper: Clear current chat session
+        // ============================================
+        window.clearChatSession = function() {
+            if (confirm('Start a new conversation? This will clear the current chat history.')) {
+                // Clear n8n chat session storage
+                localStorage.removeItem('n8n-chat-sessionId');
+                localStorage.removeItem('n8n-chat-messages');
+                
+                // Reload the page to reinitialize fresh chat
+                window.location.reload();
+            }
+        };
+
+        // Optional: Keyboard shortcut hint (Cmd/Ctrl + K to focus input)
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                const input = document.querySelector('#chat-container textarea, #chat-container input');
+                if (input) input.focus();
+            }
+        });
+
+        // Easter egg / dev note
+        console.log('%c[Preface HR] n8n Chat interface initialized successfully. Replace YOUR_N8N_WEBHOOK_URL_HERE with your actual webhook.', 'color:#64748b; font-size: 10px');
+    </script>
+</body>
+</html>
